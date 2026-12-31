@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+# Managed by Smoky Lavender native applications
+import os,sys,tempfile,re
+from pathlib import Path
+from gi.repository import Gio,GLib
+home=Path.home()
+settings=Gio.Settings.new('org.gnome.desktop.interface')
+def update_ini(path,values):
+    if path.is_symlink() or not path.is_file(): return
+    raw=path.read_text()
+    match=re.search(r'(?ms)^\[Settings\][ \t]*\n(.*?)(?=^\[|\Z)',raw)
+    if not match: return
+    section=match.group(1)
+    for key,value in values.items():
+        if not value or '\n' in value: continue
+        pattern=r'(?m)^'+re.escape(key)+r'[ \t]*=.*$'
+        if re.search(pattern,section):
+            section=re.sub(pattern,lambda _:key+'='+value,section)
+        else:
+            section=section.rstrip('\n')+'\n'+key+'='+value+'\n'
+    changed=raw[:match.start(1)]+section+raw[match.end(1):]
+    if changed==raw:return
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=path.parent,delete=False) as f:
+        tmp=Path(f.name); f.write(changed); f.flush(); os.fsync(f.fileno())
+    try:
+        tmp.chmod(path.stat().st_mode&0o777); tmp.replace(path)
+    finally: tmp.unlink(missing_ok=True)
+def sync(*_):
+    dark=settings.get_string('color-scheme')=='prefer-dark'
+    theme='Smoky-Lavender-Midnight-Apps' if dark else 'Smoky-Lavender-Pearl-Apps'
+    if not (home/'.themes'/theme/'gtk-3.0/gtk.css').is_file():
+        print('Missing theme:',theme,file=sys.stderr,flush=True);return
+    if settings.get_string('gtk-theme')!=theme:
+        if not settings.set_string('gtk-theme',theme):
+            print('GNOME theme setting is not writable.',file=sys.stderr,flush=True);return
+        Gio.Settings.sync()
+    fallback={'gtk-icon-theme-name':settings.get_string('icon-theme'),
+              'gtk-cursor-theme-name':settings.get_string('cursor-theme'),
+              'gtk-font-name':settings.get_string('font-name')}
+    update_ini(home/'.config/gtk-3.0/settings.ini',dict(fallback,**{'gtk-theme-name':theme}))
+    update_ini(home/'.config/gtk-4.0/settings.ini',fallback)
+    print('Lavender native apps:',theme,flush=True)
+sync()
+if '--watch' in sys.argv:
+    for key in ('color-scheme','icon-theme','cursor-theme','font-name'):
+        settings.connect('changed::'+key,sync)
+    GLib.MainLoop().run()

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Astra
+Exec=@HOME@/.local/bin/astra-lavender %U
+TryExec=@HOME@/.local/bin/astra-lavender
+Terminal=false
+Type=Application
+Icon=@HOME@/.local/share/astra-lavender-managed/Astra_Lavender_Icon.png
+StartupWMClass=Astra
+X-AppImage-Version=0.8.0-beta
+Comment=Audiophile music player with advanced visualization
+Categories=Audio;

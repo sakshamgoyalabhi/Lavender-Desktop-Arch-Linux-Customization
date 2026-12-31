@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Calculator
+Exec=@HOME@/.local/bin/lavender-calculator
+Icon=org.gnome.Calculator
+Terminal=false
+Type=Application
+Categories=Utility;Calculator;
+DBusActivatable=false
+StartupNotify=true

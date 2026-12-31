@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<style-scheme id="smoky-lavender-midnight" name="Smoky Lavender Dark" version="1.0">
+  <author>Smoky Lavender</author>
+  <description>A restful, high-contrast lavender palette for prose and code.</description>
+  <metadata>
+    <property name="variant">dark</property>
+    <property name="light-variant">smoky-lavender-pearl</property>
+    <property name="accent_bg_color">#C7C2D9</property>
+    <property name="accent_fg_color">#25242A</property>
+  </metadata>
+  <color name="paper" value="#25242A" />
+  <color name="ink" value="#EEEAF3" />
+  <color name="panel" value="#303037" />
+  <color name="line" value="#38363F" />
+  <color name="lavender" value="#C7C2D9" />
+  <color name="selection" value="#51485F" />
+  <color name="selected" value="#F8F7FA" />
+  <color name="comment" value="#B0A9BF" />
+  <color name="gutter" value="#AFAAC0" />
+  <color name="accentbg" value="#C7C2D9" />
+  <color name="accentfg" value="#25242A" />
+  <color name="purple" value="#CDB4E7" />
+  <color name="green" value="#ABD0B8" />
+  <color name="rose" value="#E5ADC0" />
+  <color name="teal" value="#9CCDD1" />
+  <color name="orange" value="#E7B79B" />
+  <color name="error" value="#F3A8B0" />
+  <color name="errorbg" value="#5C343C" />
+  <color name="find" value="#66522F" />
+  <color name="border" value="#45424D" />
+  <color name="faint" value="#777182" />
+  <style name="text" foreground="ink" background="paper" />
+  <style name="selection" foreground="selected" background="selection" />
+  <style name="selection-unfocused" foreground="ink" background="line" />
+  <style name="cursor" foreground="lavender" />
+  <style name="secondary-cursor" foreground="faint" />
+  <style name="current-line" background="panel" />
+  <style name="line-numbers" foreground="gutter" background="paper" />
+  <style name="line-numbers-border" background="border" />
+  <style name="current-line-number" foreground="lavender" background="panel" bold="true" />
+  <style name="right-margin" foreground="border" background="panel" />
+  <style name="draw-spaces" foreground="faint" />
+  <style name="background-pattern" background="panel" />
+  <style name="map-overlay" background="line" />
+  <style name="bracket-match" foreground="ink" background="line" bold="true" />
+  <style name="bracket-mismatch" foreground="error" background="errorbg" bold="true" />
+  <style name="search-match" foreground="ink" background="find" bold="true" />
+  <style name="misspelled-word" underline="error" underline-color="error" />
+  <style name="def:comment" foreground="comment" italic="true" />
+  <style name="def:doc-comment" foreground="comment" italic="true" />
+  <style name="def:note" foreground="comment" italic="false" />
+  <style name="def:string" foreground="green" />
+  <style name="def:character" foreground="green" />
+  <style name="def:constant" foreground="orange" />
+  <style name="def:boolean" foreground="orange" />
+  <style name="def:number" foreground="orange" />
+  <style name="def:decimal" foreground="orange" />
+  <style name="def:base-n-integer" foreground="orange" />
+  <style name="def:floating-point" foreground="orange" />
+  <style name="def:complex" foreground="orange" />
+  <style name="def:keyword" foreground="purple" bold="true" />
+  <style name="def:statement" foreground="purple" bold="true" />
+  <style name="def:preprocessor" foreground="purple" bold="true" />
+  <style name="def:storage-class" foreground="purple" bold="true" />
+  <style name="def:type" foreground="teal" bold="true" />
+  <style name="def:function" foreground="teal" bold="false" />
+  <style name="def:builtin" foreground="teal" bold="false" />
+  <style name="def:identifier" foreground="ink" />
+  <style name="def:operator" foreground="rose" />
+  <style name="def:special-char" foreground="rose" />
+  <style name="def:escape" foreground="rose" />
+  <style name="def:link-symbol" foreground="rose" />
+  <style name="def:link-text" foreground="teal" underline="single" />
+  <style name="def:error" foreground="error" underline="error" underline-color="error" />
+  <style name="def:warning" foreground="orange" underline="single" />
+  <style name="def:emphasis" foreground="ink" italic="true" />
+  <style name="def:strong-emphasis" foreground="ink" bold="true" />
+  <style name="def:heading0" foreground="purple" bold="true" />
+  <style name="def:heading1" foreground="purple" bold="true" />
+  <style name="def:heading2" foreground="purple" bold="true" />
+  <style name="def:heading3" foreground="purple" bold="true" />
+  <style name="def:heading4" foreground="purple" bold="true" />
+  <style name="def:heading5" foreground="purple" bold="true" />
+  <style name="def:code" foreground="teal" background="panel" />
+  <style name="def:inline-code" foreground="teal" background="panel" />
+  <style name="diff:added-line" foreground="green" />
+  <style name="diff:removed-line" foreground="error" />
+  <style name="gutter:added-line" foreground="green" />
+  <style name="gutter:removed-line" foreground="error" />
+  <style name="gutter:changed-line" foreground="orange" />
+  <style name="json:keyname" foreground="teal" bold="true" />
+  <style name="xml:element-name" foreground="teal" bold="true" />
+  <style name="python:function-name" foreground="teal" bold="true" />
+  <style name="python:class-name" foreground="teal" bold="true" />
+  <style name="css:property-name" foreground="teal" bold="true" />
+  <style name="xml:attribute-name" foreground="orange" />
+  <style name="xml:attribute-value" foreground="green" />
+</style-scheme>

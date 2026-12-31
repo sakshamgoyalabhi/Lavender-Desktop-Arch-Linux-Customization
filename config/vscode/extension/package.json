@@ -1,0 +1,38 @@
+{
+	"name": "smoky-lavender",
+	"displayName": "Smoky Lavender",
+	"description": "Charcoal and pearl-grey Day/Night themes with muted lavender syntax highlighting.",
+	"version": "1.0.0",
+	"publisher": "smokylavender",
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"keywords": [
+		"theme",
+		"lavender",
+		"dark",
+		"light"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"label": "Smoky Lavender Night",
+				"uiTheme": "vs-dark",
+				"path": "./themes/night-color-theme.json"
+			},
+			{
+				"label": "Smoky Lavender Day",
+				"uiTheme": "vs",
+				"path": "./themes/day-color-theme.json"
+			}
+		]
+	},
+	"__metadata": {
+		"installedTimestamp": 1798552837924,
+		"targetPlatform": "undefined",
+		"size": 35975
+	}
+}

@@ -1,0 +1,135 @@
+/* Astra Lavender Studio — original user-local styling.
+   Uses Astra's renderer tokens; no changes to playback or native audio. */
+:root {
+  color-scheme: dark !important;
+  --bg-primary: #25242a !important;
+  --bg-secondary: #2c2b30 !important;
+  --bg-tertiary: #383838 !important;
+  --glass-bg: rgba(56,56,56,.82) !important;
+  --glass-border: rgba(199,194,217,.18) !important;
+  --glass-highlight: rgba(199,194,217,.08) !important;
+  --text-primary: #eeeaf3 !important;
+  --text-secondary: #c7c2d1 !important;
+  --text-tertiary: #b5b0bd !important;
+  --text-strong: #f5f2fa !important;
+  --tint: 255,255,255 !important;
+  --accent: #c7c2d9 !important;
+  --accent-hover: #e0dbea !important;
+  --accent-rgb: 199,194,217 !important;
+  --accent-hover-rgb: 224,219,234 !important;
+  --accent-h: 253 !important;
+  --accent-sat-scale: .35 !important;
+  --accent-glow: rgba(124,120,140,.32) !important;
+  --accent-text: #d6cfe9 !important;
+  --accent-text-strong: #eeeaf3 !important;
+  --on-accent: #25242a !important;
+  --surface-overlay: rgba(44,43,48,.98) !important;
+  --scrim-soft: rgba(32,31,37,.48) !important;
+  --scrim-strong: rgba(32,31,37,.72) !important;
+  --control-bg-soft: rgba(124,120,140,.15) !important;
+  --control-bg: rgba(124,120,140,.24) !important;
+  --control-bg-strong: rgba(124,120,140,.36) !important;
+  --control-border: rgba(199,194,217,.22) !important;
+  --eyebrow: #bdb9c6 !important;
+  --stage-bg: #25242a !important;
+  --stage-surface: #2c2b30 !important;
+  --stage-grid: rgba(199,194,217,.16) !important;
+  --stage-border: rgba(199,194,217,.16) !important;
+  --stage-text: #eeeaf3 !important;
+  --stage-text-muted: #bdb9c6 !important;
+  --stage-warning: #d5b6c3 !important;
+  --shadow-soft: rgba(16,15,20,.30) !important;
+  --media-card-bg: rgba(56,56,56,.82) !important;
+  --media-card-hover-bg: rgba(81,76,94,.90) !important;
+  --media-card-radius: 12px !important;
+  --media-artwork-radius: 9px !important;
+  --ls-veil: linear-gradient(90deg, rgba(37,36,42,.96) 0%, rgba(37,36,42,.84) 52%, rgba(37,36,42,.46) 100%);
+  --ls-chrome: rgba(44,43,48,.94);
+}
+@media (prefers-color-scheme: light) {
+:root {
+  color-scheme: light !important;
+  --bg-primary: #f8f7fa !important;
+  --bg-secondary: #f0eef4 !important;
+  --bg-tertiary: #e7e4ed !important;
+  --glass-bg: rgba(255,255,255,.88) !important;
+  --glass-border: rgba(56,56,56,.15) !important;
+  --glass-highlight: rgba(124,120,140,.10) !important;
+  --text-primary: #383838 !important;
+  --text-secondary: #514b63 !important;
+  --text-tertiary: #67636f !important;
+  --text-strong: #2d2936 !important;
+  --tint: 0,0,0 !important;
+  --accent: #625b74 !important;
+  --accent-hover: #514b63 !important;
+  --accent-rgb: 98,91,116 !important;
+  --accent-hover-rgb: 81,75,99 !important;
+  --accent-glow: rgba(124,120,140,.26) !important;
+  --accent-text: #514b63 !important;
+  --accent-text-strong: #383838 !important;
+  --on-accent: #fff !important;
+  --surface-overlay: rgba(248,247,250,.98) !important;
+  --scrim-soft: rgba(124,120,140,.09) !important;
+  --scrim-strong: rgba(124,120,140,.15) !important;
+  --control-bg-soft: rgba(124,120,140,.09) !important;
+  --control-bg: rgba(124,120,140,.13) !important;
+  --control-bg-strong: rgba(124,120,140,.20) !important;
+  --control-border: rgba(81,75,99,.22) !important;
+  --eyebrow: #625b74 !important;
+  --stage-bg: #efedf3 !important;
+  --stage-surface: #fcfbfd !important;
+  --stage-grid: rgba(81,75,99,.15) !important;
+  --stage-border: rgba(81,75,99,.20) !important;
+  --stage-text: #383838 !important;
+  --stage-text-muted: #67636f !important;
+  --stage-warning: #76566b !important;
+  --shadow-soft: rgba(56,56,56,.12) !important;
+  --media-card-bg: rgba(255,255,255,.89) !important;
+  --media-card-hover-bg: rgba(231,228,237,.96) !important;
+  --ls-veil: linear-gradient(90deg, rgba(248,247,250,.98) 0%, rgba(248,247,250,.92) 52%, rgba(248,247,250,.74) 100%);
+  --ls-chrome: rgba(240,238,244,.96);
+}
+}
+/* Keep stock sizing, responsive view layout and native interaction states. */
+.app {
+  background-image: var(--ls-veil), url("./lavender-wallpaper.png") !important;
+  background-position: right center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+.app .app-body, .app .app-main, .app .app-content,
+.app .app-view-transition-surface, .app .home-dashboard-view,
+.app .home-dashboard-content, .app .library-view {
+  background-color: transparent !important;
+}
+.app .home-dashboard-hero {
+  background-color: transparent !important;
+  border-color: var(--glass-border) !important;
+}
+.app .sidebar, .app .transport-bar, .app .queue-panel,
+.app .info-sidebar, .app .analyzer-deck {
+  background-color: var(--ls-chrome) !important;
+  border-color: var(--glass-border) !important;
+}
+.app .sidebar-icon-btn.active {
+  background-color: var(--control-bg-strong) !important;
+  color: var(--accent-text) !important;
+}
+.app .home-collection-card, .app .home-media-album,
+.app .home-track-row {
+  box-shadow: inset 0 0 0 1px var(--glass-border);
+}
+.app .home-collection-card:hover, .app .home-media-album:hover,
+.app .home-track-row:hover {
+  background-color: var(--media-card-hover-bg) !important;
+}
+.app .home-media-artwork { border-radius: var(--media-artwork-radius); }
+.app .transport-artwork { border-radius: 9px; }
+.app .titlebar { border-bottom: 1px solid var(--glass-border); }
+/* More opaque veil on narrow layouts to protect text. */
+@media (max-width: 850px) and (prefers-color-scheme: dark) {
+  :root { --ls-veil: linear-gradient(rgba(37,36,42,.89),rgba(37,36,42,.89)); }
+}
+@media (max-width: 850px) and (prefers-color-scheme: light) {
+  :root { --ls-veil: linear-gradient(rgba(248,247,250,.92),rgba(248,247,250,.92)); }
+}

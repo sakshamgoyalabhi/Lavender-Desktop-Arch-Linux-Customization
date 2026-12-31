@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mode="${1:-auto}"
+if [[ "$mode" == auto ]]; then
+    if [[ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-dark'" ]]; then
+        mode=dark
+    else
+        mode=light
+    fi
+fi
+case "$mode" in
+    light) name=Smoky-Lavender-Pearl-Shell ;;
+    dark) name=Smoky-Lavender-Midnight-Shell ;;
+    *) echo "Usage: lavender-quick-settings-sync [auto|light|dark]" >&2; exit 2 ;;
+esac
+[[ -r "$HOME/.themes/$name/gnome-shell/gnome-shell.css" ]] || {
+    echo "Missing shell theme: $name" >&2; exit 1;
+}
+dconf write /org/gnome/shell/extensions/user-theme/name "'$name'"
+echo "Lavender Quick Settings: $mode"

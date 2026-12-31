@@ -1,0 +1,13 @@
+{
+  "appearanceMode": "auto",
+  "darkTheme": "smoky-lavender",
+  "lightTheme": "smoky-lavender",
+  "density": "compact",
+  "canvasColor": "default",
+  "canvasCustomColor": "#282828",
+  "showMenuColors": true,
+  "uiFontSize": "small",
+  "uiScale": "auto",
+  "highlightColor": "default",
+  "systemTitleBar": false
+}

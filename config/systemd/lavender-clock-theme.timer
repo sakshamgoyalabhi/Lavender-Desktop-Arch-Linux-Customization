@@ -1,0 +1,12 @@
+[Unit]
+Description=Automatic Lavender Theme Schedule
+
+[Timer]
+OnStartupSec=5s
+OnCalendar=*-*-* 06:00:00
+OnCalendar=*-*-* 18:00:00
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

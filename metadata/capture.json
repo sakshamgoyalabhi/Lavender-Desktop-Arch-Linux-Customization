@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-31T17:56:54",
+  "desktop": "GNOME",
+  "shell_major": 51,
+  "architecture": "x86_64",
+  "schedule": {
+    "day": "06:00",
+    "night": "18:00"
+  },
+  "palette": {
+    "day": {
+      "bg": "#F8F7FA",
+      "fg": "#383838",
+      "accent": "#625B74"
+    },
+    "night": {
+      "bg": "#25242A",
+      "fg": "#EEEAF3",
+      "accent": "#C7C2D9"
+    }
+  },
+  "local_only": true
+}

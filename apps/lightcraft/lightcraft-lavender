@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Smoky Lavender generated launcher
+set -euo pipefail
+ROOT="$HOME/.local/share/lightcraft-lavender"
+export LIGHTCRAFT_CONFIG_DIR="$ROOT/config"
+export LIGHTCRAFT_LIBRARY="$ROOT/library"
+exec "$ROOT/bin/lightcraft" --no-update-check --no-demo "$@"

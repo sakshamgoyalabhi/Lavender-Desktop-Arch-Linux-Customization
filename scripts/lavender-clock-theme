@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+HOUR=$(date +%H)
+
+if (( 10#$HOUR >= 6 && 10#$HOUR < 18 )); then
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
+else
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+fi

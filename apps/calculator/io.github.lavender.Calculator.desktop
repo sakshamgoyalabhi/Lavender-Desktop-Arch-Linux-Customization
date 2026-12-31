@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lavender Calculator
+Comment=Smoky Lavender scientific calculator
+Exec="@HOME@/.local/bin/lavender-calculator"
+Icon=accessories-calculator
+Terminal=false
+Categories=Utility;Calculator;
+StartupNotify=true

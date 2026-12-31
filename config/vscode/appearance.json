@@ -1,0 +1,8 @@
+{
+  "workbench.preferredDarkColorTheme": "Smoky Lavender Night",
+  "workbench.preferredLightColorTheme": "Smoky Lavender Day",
+  "window.autoDetectColorScheme": true,
+  "workbench.colorTheme": "Smoky Lavender Day",
+  "editor.fontLigatures": true,
+  "workbench.iconTheme": "vscode-icons"
+}

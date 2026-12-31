@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LightCraft Lavender
+Comment=Smoky Lavender Studio photo development workspace
+Exec="@HOME@/.local/bin/lightcraft-lavender" %F
+Icon=ai.storyteller.lightcraft
+Terminal=false
+Categories=Graphics;Photography;
+X-Lavender-Generated=true

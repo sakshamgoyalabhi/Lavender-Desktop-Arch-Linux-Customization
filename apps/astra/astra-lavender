@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -e
+
+ROOT="$HOME/.local/share/astra-lavender-managed"
+IMAGE="/opt/astra/astra.AppImage"
+
+fallback() {
+    echo "Theme preparation failed. Opening original Astra."
+    flock -u 9
+    exec 9>&-
+    exec "$IMAGE" "$@"
+}
+
+mkdir -p "$ROOT/versions"
+exec 9>"$ROOT/update.lock"
+flock 9
+
+VERSION=$(sha256sum "$IMAGE" "$ROOT/theme/"{patch_asar.py,lavender.css,wallpaper.png,theme-sync.js} | sha256sum | awk '{print $1}')
+DEST="$ROOT/versions/$VERSION"
+
+if [ ! -x "$DEST/AppRun" ]; then
+    echo "Preparing Lavender theme..."
+
+    TEMP=$(mktemp -d "$ROOT/build.XXXXXX")
+
+    if ! (cd "$TEMP" && "$IMAGE" --appimage-extract > /dev/null); then
+        rm -rf "$TEMP"
+        fallback "$@"
+    fi
+
+    ASAR=$(find "$TEMP/squashfs-root" \
+        -type f -name app.asar -print -quit)
+
+    if [ -z "$ASAR" ] || ! python3 "$ROOT/theme/patch_asar.py" \
+        "$ASAR" "$TEMP/app.asar.new"; then
+        rm -rf "$TEMP"
+        fallback "$@"
+    fi
+
+    mv "$TEMP/app.asar.new" "$ASAR"
+    mv "$TEMP/squashfs-root" "$DEST"
+    rm -rf "$TEMP"
+fi
+
+flock -u 9
+exec 9>&-
+
+exec "$DEST/AppRun" "$@"

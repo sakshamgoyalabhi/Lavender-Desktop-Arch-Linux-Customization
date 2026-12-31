@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Keep the custom Shell theme and matching GTK3 theme synchronized.
+sync_theme() {
+    local mode shell_theme gtk_theme current dir
+    mode=$(gsettings get org.gnome.desktop.interface color-scheme) || return
+    if [[ "$mode" == "'prefer-dark'" ]]; then
+        shell_theme="Smoky-Lavender-Midnight-Shell"
+        gtk_theme="Smoky-Lavender-Midnight-Apps"
+    else
+        shell_theme="Smoky-Lavender-Pearl-Shell"
+        gtk_theme="Smoky-Lavender-Pearl-Apps"
+    fi
+    if [[ -r "$HOME/.themes/$shell_theme/gnome-shell/gnome-shell.css" ]]; then
+        current=$(dconf read /org/gnome/shell/extensions/user-theme/name)
+        [[ "$current" == "'$shell_theme'" ]] || dconf write /org/gnome/shell/extensions/user-theme/name "'$shell_theme'"
+    else
+        printf 'Missing Lavender shell theme: %s\n' "$shell_theme" >&2
+    fi
+    for dir in "$HOME/.themes" "$HOME/.local/share/themes" /usr/share/themes /usr/local/share/themes; do
+        if [[ -d "$dir/$gtk_theme/gtk-3.0" ]]; then
+            current=$(gsettings get org.gnome.desktop.interface gtk-theme)
+            [[ "$current" == "'$gtk_theme'" ]] || gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme"
+            return
+        fi
+    done
+    printf 'Missing GTK theme: %s\n' "$gtk_theme" >&2
+}
+sync_theme
+gsettings monitor org.gnome.desktop.interface color-scheme |
+while IFS= read -r line; do
+    sync_theme
+done

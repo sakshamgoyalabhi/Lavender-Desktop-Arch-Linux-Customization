@@ -1,0 +1,175 @@
+/* Smoky Lavender Store. All styling stays inside the modified GsShell. */
+.sl-store {
+  --sl-bg: #F8F7FA;
+  --sl-card: #FFFFFF;
+  --sl-panel: #EFEBF3;
+  --sl-ink: #383838;
+  --sl-muted: #625B74;
+  --sl-edge: #D9D3E2;
+  --sl-accent: #625B74;
+  --sl-on-accent: #FFFFFF;
+  --sl-hover: #E5E1EC;
+  --sl-selection: #D5CDE5;
+  --sl-selected-ink: #302B3A;
+  --window-bg-color: var(--sl-bg);
+  --window-fg-color: var(--sl-ink);
+  --view-bg-color: var(--sl-card);
+  --view-fg-color: var(--sl-ink);
+  --headerbar-bg-color: var(--sl-panel);
+  --headerbar-fg-color: var(--sl-ink);
+  --headerbar-backdrop-color: var(--sl-bg);
+  --card-bg-color: var(--sl-card);
+  --card-fg-color: var(--sl-ink);
+  --accent-bg-color: var(--sl-accent);
+  --accent-fg-color: var(--sl-on-accent);
+  --accent-color: var(--sl-accent);
+  --border-color: var(--sl-edge);
+  --popover-bg-color: var(--sl-card);
+  --popover-fg-color: var(--sl-ink);
+  background-color: var(--sl-bg);
+  color: var(--sl-ink);
+}
+@media (prefers-color-scheme: dark) {
+  .sl-store {
+    --sl-bg: #25242A;
+    --sl-card: #303037;
+    --sl-panel: #2C2B30;
+    --sl-ink: #EEEAF3;
+    --sl-muted: #B7B0C8;
+    --sl-edge: #45424D;
+    --sl-accent: #C7C2D9;
+    --sl-on-accent: #25242A;
+    --sl-hover: #3D3947;
+    --sl-selection: #51485F;
+    --sl-selected-ink: #EEEAF3;
+  }
+}
+.sl-store headerbar {
+  background-color: var(--sl-panel);
+  color: var(--sl-ink);
+  box-shadow: inset 0 -1px var(--sl-edge);
+  min-height: 46px;
+}
+.sl-store headerbar button {
+  border-radius: 9px;
+}
+.sl-store viewswitcher button,
+.sl-store viewswitcherbar button {
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin: 3px 2px;
+}
+.sl-store viewswitcher button:checked,
+.sl-store viewswitcherbar button:checked {
+  background-color: var(--sl-selection);
+  color: var(--sl-selected-ink);
+}
+.sl-store searchbar {
+  background-color: var(--sl-panel);
+  padding: 6px 0;
+}
+.sl-store searchentry {
+  border-radius: 12px;
+  color: var(--sl-ink);
+  background-color: var(--sl-card);
+  box-shadow: inset 0 0 0 1px var(--sl-edge);
+}
+.sl-store .sl-explore {
+  background-color: var(--sl-bg);
+  color: var(--sl-ink);
+}
+.sl-store .sl-explore label.heading {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--sl-ink);
+}
+.sl-store .sl-explore .sl-category-list {
+  background-color: transparent;
+}
+.sl-store .sl-explore .category-tile,
+.sl-store .sl-category {
+  background-color: var(--sl-panel);
+  background-image: none;
+  color: var(--sl-ink);
+  border-radius: 14px;
+  min-width: 120px;
+  padding: 12px 10px;
+  font-size: 1em;
+  font-weight: 600;
+  text-shadow: none;
+  box-shadow: inset 0 0 0 1px var(--sl-edge);
+}
+.sl-store .sl-explore .category-tile:hover,
+.sl-store .sl-category:hover {
+  background-color: var(--sl-hover);
+  background-image: none;
+  color: var(--sl-ink);
+  box-shadow: inset 0 0 0 1px var(--sl-accent);
+}
+.sl-store .sl-explore .category-tile:active,
+.sl-store .sl-category:active {
+  background-color: var(--sl-selection);
+  background-image: none;
+  color: var(--sl-selected-ink);
+}
+.sl-store .sl-feature,
+.sl-store .featured-carousel,
+.sl-store .featured-tile {
+  border-radius: 16px;
+}
+/* Real app artwork and icons retain their original colors. */
+.sl-store .sl-app-card,
+.sl-store gs-summary-tile {
+  background-color: var(--sl-card);
+  background-image: none;
+  color: var(--sl-ink);
+  border-radius: 14px;
+  padding: 5px;
+  box-shadow: inset 0 0 0 1px var(--sl-edge);
+}
+.sl-store .sl-app-card:hover,
+.sl-store gs-summary-tile:hover {
+  background-color: var(--sl-hover);
+  box-shadow: inset 0 0 0 1px var(--sl-accent);
+}
+.sl-store .sl-app-card:focus-visible,
+.sl-store gs-summary-tile:focus-visible,
+.sl-store .category-tile:focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: -2px;
+}
+.sl-store .sl-list-page list,
+.sl-store .sl-details list.boxed-list,
+.sl-store .sl-details .card {
+  background-color: var(--sl-card);
+  color: var(--sl-ink);
+  border-radius: 12px;
+}
+.sl-store .sl-list-page row:hover {
+  background-color: var(--sl-hover);
+}
+.sl-store .sl-list-page row:selected {
+  background-color: var(--sl-selection);
+  color: var(--sl-selected-ink);
+}
+.sl-store .sl-details .title-1,
+.sl-store .sl-details .title-2 {
+  color: var(--sl-ink);
+}
+.sl-store .sl-details screenshot-carousel,
+.sl-store .sl-details screenshot-carousel box.frame {
+  border-radius: 12px;
+}
+/* Preserve disabled, destructive, error and warning states. */
+.sl-store button.suggested-action:not(:disabled):not(.destructive-action) {
+  background-color: var(--sl-accent);
+  color: var(--sl-on-accent);
+  border-radius: 10px;
+}
+.sl-store button.suggested-action:not(:disabled):not(.destructive-action):hover {
+  background-color: color-mix(in srgb, var(--sl-accent) 88%, var(--sl-on-accent));
+}
+.sl-store scrollbar slider {
+  background-color: color-mix(in srgb, var(--sl-accent) 55%, var(--sl-edge));
+  border-radius: 8px;
+}

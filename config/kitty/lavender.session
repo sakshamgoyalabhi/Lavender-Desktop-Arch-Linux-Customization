@@ -1,0 +1,3 @@
+layout splits
+launch --title "Lavender Live" python3 "@HOME@/.config/fastfetch/lavender-live.py"
+launch --location=hsplit --bias=30 --title "Command Line" /usr/bin/zsh

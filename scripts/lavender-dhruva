@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+
+UUID="dhruva@narkagni"
+S="org.gnome.shell.extensions.dhruva"
+
+for DIR in \
+ "$HOME/.local/share/gnome-shell/extensions/$UUID/schemas" \
+ "/usr/share/gnome-shell/extensions/$UUID/schemas"
+do
+    if [ -f "$DIR/gschemas.compiled" ]; then
+        export GSETTINGS_SCHEMA_DIR="$DIR"
+        break
+    fi
+done
+
+KEYS=$(gsettings list-keys "$S") || exit 1
+
+put() {
+    if grep -Fxq "$1" <<< "$KEYS"; then
+        gsettings set "$S" "$1" "$2"
+    fi
+}
+
+if [ "$1" = "--style" ]; then
+    put dock-position "'BOTTOM'"
+    put full-width false
+    put dock-margin 12
+    put icon-size 46
+    put icon-spacing 7
+    put dock-padding 12
+    put border-radius 24
+    put stroke-width 1
+    put dock-theme "'default'"
+    put blur-enabled false
+    put use-gradient true
+    put gradient-direction "'vertical'"
+    put hover-zoom true
+    put hover-zoom-factor 1.45
+    put hover-zoom-style "'fluid'"
+    put hover-zoom-rise 10
+    put hover-zoom-smoothness 0.26
+    put show-running-indicators true
+    put indicator-style "'dash'"
+    put indicator-size 3
+    put indicator-single true
+    put indicator-color-mode "'custom'"
+fi
+
+apply_theme() {
+    MODE=$(gsettings get org.gnome.desktop.interface color-scheme)
+
+    if [[ "$MODE" == *prefer-dark* ]]; then
+        put background-color "'#25242A'"
+        put background-gradient-color "'#383640'"
+        put background-opacity 88
+        put stroke-color "'#C7C2D9'"
+        put stroke-opacity 25
+        put indicator-color "'#C7C2D9'"
+        put grid-icon-color "'#EEEAF3'"
+        put separator-color "'#C7C2D9'"
+        put desktop-btn-color "'#C7C2D9'"
+    else
+        put background-color "'#F8F7FA'"
+        put background-gradient-color "'#E5E1EC'"
+        put background-opacity 94
+        put stroke-color "'#7C788C'"
+        put stroke-opacity 40
+        put indicator-color "'#625B74'"
+        put grid-icon-color "'#383838'"
+        put separator-color "'#7C788C'"
+        put desktop-btn-color "'#625B74'"
+    fi
+}
+
+apply_theme
+
+if [ "$1" = "--style" ]; then
+    exit 0
+fi
+
+stdbuf -oL gsettings monitor \
+    org.gnome.desktop.interface color-scheme |
+while IFS= read -r line; do
+    apply_theme
+done

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Optional component: never fail the desktop clock if Spotify is absent or unready.
+set -u
+if ! command -v spicetify >/dev/null || [[ ! -f "$HOME/.config/spicetify/Themes/LavenderStudio/color.ini" ]]; then exit 0; fi
+scheme=Day
+if [[ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-dark'" ]]; then scheme=Night; fi
+spicetify config current_theme LavenderStudio color_scheme "$scheme" >/dev/null || exit 0
+if pgrep -x spotify >/dev/null; then
+  spicetify apply || echo 'Spicetify needs initial backup or write permission; see README.'
+else
+  spicetify apply --no-restart || echo 'Spicetify needs initial backup or write permission; see README.'
+fi
+exit 0

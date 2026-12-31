@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Smoky-Lavender-Pearl-Apps
+Comment=Smoky Lavender system utilities
+
+[X-GNOME-Metatheme]
+GtkTheme=Smoky-Lavender-Pearl-Apps
+MetacityTheme=WhiteSur-Light-solid
+IconTheme=WhiteSur

@@ -1,0 +1,31 @@
+{
+    "logo": {
+        "type": "kitty-direct",
+        "source": "@HOME@/.config/fastfetch/logo-fixed.png",
+        "width": 54,
+        "height": 15,
+        "padding": {
+            "top": 3,
+            "right": 5,
+            "left": 2
+        }
+    },
+    "modules": [
+        "title",
+        "separator",
+        "os",
+        "host",
+        "kernel",
+        "uptime",
+        "packages",
+        "shell",
+        "wm",
+        "terminal",
+        "cpu",
+        "gpu",
+        "memory",
+        "disk",
+        "battery",
+        "colors"
+    ]
+}

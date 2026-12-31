@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+ <Metadata>
+  <Identity Language="en-US" Id="smoky-lavender" Version="1.0.0" Publisher="smokylavender"/>
+  <DisplayName>Smoky Lavender</DisplayName>
+  <Description xml:space="preserve">Smoky Lavender Day and Night editor themes.</Description>
+  <Tags>theme,lavender,dark,light</Tags>
+  <Categories>Themes</Categories>
+  <Properties>
+   <Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.75.0"/>
+  </Properties>
+ </Metadata>
+ <Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>
+ <Dependencies/>
+ <Assets>
+  <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
+  <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
+ </Assets>
+</PackageManifest>

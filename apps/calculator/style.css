@@ -1,0 +1,61 @@
+/* Scoped to Lavender Calculator; nothing is added to GTK's shared stylesheet. */
+window.lavender-calc.day {
+  background-color: #F3F1F6; color: #38343F;
+}
+window.lavender-calc.night {
+  background-color: #25242A; color: #EEEAF3;
+}
+.lavender-calc.day headerbar {
+  background-color: #F3F1F6; color: #38343F; box-shadow: none;
+}
+.lavender-calc.night headerbar {
+  background-color: #25242A; color: #EEEAF3; box-shadow: none;
+}
+.lavender-calc .readout {
+  border-radius: 16px; border: 1px solid; padding: 9px 12px;
+}
+.lavender-calc.day .readout {
+  background-color: #FCFBFD; border-color: #DAD4E4; color: #38343F;
+}
+.lavender-calc.night .readout {
+  background-color: #303037; border-color: #44414D; color: #EEEAF3;
+}
+.lavender-calc entry.expression {
+  background-color: transparent; border: none; box-shadow: none;
+  font-size: 15px; min-height: 28px; padding: 2px 0;
+}
+.lavender-calc.day entry.expression { color: #625B74; }
+.lavender-calc.night entry.expression { color: #C7C2D9; }
+.lavender-calc.day entry.expression selection { background-color: #D5CDE5; color: #302B3A; }
+.lavender-calc.night entry.expression selection { background-color: #51485F; color: #EEEAF3; }
+.lavender-calc label.result {
+  font-size: 31px; font-weight: 600;
+}
+.lavender-calc label.quiet { font-size: 12px; }
+.lavender-calc.day label.quiet { color: #625B74; }
+.lavender-calc.night label.quiet { color: #B7B0C8; }
+.lavender-calc.day label.heading { color: #625B74; }
+.lavender-calc.night label.heading { color: #C7C2D9; }
+.lavender-calc label.heading { font-size: 13px; font-weight: 700; }
+.lavender-calc button.key, .lavender-calc button.mini, .lavender-calc button.mode {
+  border: 1px solid transparent; background-image: none; box-shadow: none;
+  border-radius: 11px; font-weight: 500; padding: 2px 6px;
+}
+.lavender-calc button.key { min-height: 32px; font-size: 19px; }
+.lavender-calc button.mini { min-height: 23px; font-size: 13px; }
+.lavender-calc button.mode { min-height: 27px; font-size: 13px; }
+.lavender-calc.day button.key { background-color: #FDFCFD; color: #38343F; border-color: #E1DCE8; }
+.lavender-calc.night button.key { background-color: #34323C; color: #EEEAF3; border-color: #3C3946; }
+.lavender-calc.day button.operator, .lavender-calc.day button.mini, .lavender-calc.day button.mode { background-color: #E5E1EC; color: #514B64; }
+.lavender-calc.night button.operator, .lavender-calc.night button.mini, .lavender-calc.night button.mode { background-color: #413D4B; color: #E7E1F0; }
+.lavender-calc.day button.equals, .lavender-calc.day button.mode:checked { background-color: #625B74; color: #FFFFFF; }
+.lavender-calc.night button.equals, .lavender-calc.night button.mode:checked { background-color: #C7C2D9; color: #25242A; }
+.lavender-calc.day button.clear { color: #864359; }
+.lavender-calc.night button.clear { color: #E5ADC0; }
+.lavender-calc button:hover { opacity: 0.83; }
+.lavender-calc button:active { opacity: 0.65; }
+.lavender-calc.day button:focus-visible { outline: 2px solid #625B74; outline-offset: -3px; }
+.lavender-calc.night button:focus-visible { outline: 2px solid #C7C2D9; outline-offset: -3px; }
+.lavender-calc .history-box { border: 1px solid; border-radius: 15px; padding: 12px; }
+.lavender-calc.day .history-box { background-color: #FCFBFD; border-color: #DAD4E4; }
+.lavender-calc.night .history-box { background-color: #303037; border-color: #44414D; }

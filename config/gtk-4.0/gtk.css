@@ -1,0 +1,452 @@
+@import url('libadwaita.css');
+@import url('libadwaita-tweaks.css');
+@import 'colors.css';
+/* BEGIN SMOKY LAVENDER FILES */
+/* Smoky Lavender Files — Nautilus-only selectors.
+   Uses Libadwaita's resolved colors, so the same sheet works in both modes.
+   No global @define-color or :root overrides. */
+window.nautilus-window {
+  --lavender-shell: color-mix(in srgb, var(--window-bg-color, @window_bg_color) 88%, #7c788c);
+  --lavender-sidebar: color-mix(in srgb, var(--sidebar-bg-color, @sidebar_bg_color) 78%, #7c788c);
+  --lavender-main: color-mix(in srgb, var(--view-bg-color, @view_bg_color) 96%, #c7c2d9);
+  --lavender-ink: var(--window-fg-color, @window_fg_color);
+  --lavender-view-ink: var(--view-fg-color, @view_fg_color);
+  --lavender-edge: color-mix(in srgb, var(--window-bg-color, @window_bg_color) 68%, #7c788c);
+  --lavender-card: color-mix(in srgb, var(--view-bg-color, @view_bg_color) 94%, #7c788c);
+  --lavender-hover: color-mix(in srgb, var(--view-bg-color, @view_bg_color) 83%, #8c879c);
+  --lavender-select: color-mix(in srgb, var(--view-bg-color, @view_bg_color) 65%, #7c788c);
+  --lavender-focus: color-mix(in srgb, var(--window-fg-color, @window_fg_color) 55%, #7c788c);
+  background-color: var(--lavender-shell);
+  color: var(--lavender-ink);
+}
+
+/* Navigation rails: soft, separated, but all built-in destinations stay visible. */
+window.nautilus-window .sidebar-pane,
+window.nautilus-window placessidebar,
+window.nautilus-window .navigation-sidebar {
+  background-color: var(--lavender-sidebar);
+  color: var(--lavender-ink);
+}
+window.nautilus-window .navigation-sidebar row,
+window.nautilus-window placessidebar row.sidebar-row {
+  min-height: 32px;
+  margin: 2px 7px;
+  padding: 0 7px;
+  border-radius: 9px;
+  color: var(--lavender-ink);
+}
+window.nautilus-window .navigation-sidebar row:hover,
+window.nautilus-window placessidebar row.sidebar-row:hover {
+  background-color: var(--lavender-hover);
+  color: var(--lavender-view-ink);
+}
+window.nautilus-window .navigation-sidebar row:selected,
+window.nautilus-window placessidebar row.sidebar-row:selected {
+  background-color: var(--lavender-select);
+  color: var(--lavender-view-ink);
+  box-shadow: inset 3px 0 var(--lavender-focus);
+}
+window.nautilus-window .navigation-sidebar separator {
+  background-color: var(--lavender-edge);
+  margin: 5px 12px;
+}
+
+/* Header: clear navigation and rounded controls, no hidden buttons. */
+window.nautilus-window headerbar {
+  background-color: var(--lavender-shell);
+  color: var(--lavender-ink);
+  box-shadow: inset 0 -1px var(--lavender-edge);
+  min-height: 42px;
+}
+window.nautilus-window headerbar button {
+  border-radius: 8px;
+}
+window.nautilus-window headerbar button:hover {
+  background-color: var(--lavender-hover);
+  color: var(--lavender-view-ink);
+}
+window.nautilus-window headerbar entry,
+window.nautilus-window .nautilus-path-bar,
+window.nautilus-window .path-bar {
+  background-color: var(--lavender-card);
+  color: var(--lavender-ink);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--lavender-edge);
+}
+window.nautilus-window .nautilus-path-bar button,
+window.nautilus-window .path-bar button {
+  border-radius: 7px;
+  margin: 2px;
+}
+
+/* Grid: understated tile shapes and compact spacing; original icons/thumbnails. */
+window.nautilus-window .nautilus-grid-view,
+window.nautilus-window gridview,
+window.nautilus-window .nautilus-list-view,
+window.nautilus-window columnview {
+  background-color: var(--lavender-main);
+  color: var(--lavender-view-ink);
+}
+window.nautilus-window gridview {
+  padding: 10px;
+}
+window.nautilus-window gridview > child {
+  border-radius: 12px;
+  margin: 3px;
+  padding: 6px;
+  background-color: var(--lavender-card);
+  box-shadow: inset 0 0 0 1px var(--lavender-edge);
+  color: var(--lavender-view-ink);
+}
+window.nautilus-window gridview > child:hover {
+  background-color: var(--lavender-hover);
+}
+window.nautilus-window gridview > child:selected {
+  background-color: var(--lavender-select);
+  color: var(--lavender-view-ink);
+  box-shadow: inset 0 0 0 2px var(--lavender-focus);
+}
+window.nautilus-window gridview > child:selected label {
+  color: var(--lavender-view-ink);
+}
+
+/* Detailed view stays compact and semantically the same. */
+window.nautilus-window columnview > header button {
+  background-color: var(--lavender-shell);
+  color: var(--lavender-ink);
+  border-radius: 6px;
+}
+window.nautilus-window columnview row {
+  border-radius: 6px;
+  margin: 1px 4px;
+}
+window.nautilus-window columnview row:hover {
+  background-color: var(--lavender-hover);
+}
+window.nautilus-window columnview row:selected {
+  background-color: var(--lavender-select);
+  color: var(--lavender-view-ink);
+}
+window.nautilus-window columnview row:selected label {
+  color: var(--lavender-view-ink);
+}
+window.nautilus-window gridview > child:focus-visible,
+window.nautilus-window .navigation-sidebar row:focus-visible,
+window.nautilus-window columnview row:focus-visible {
+  outline: 2px solid var(--lavender-focus);
+  outline-offset: -2px;
+}
+
+/* END SMOKY LAVENDER FILES */
+
+
+/* BEGIN SMOKY LAVENDER MISSION CENTER */
+/* Smoky Lavender / Mission Center
+ * Local palette only. No changes to other GTK application windows.
+ * Keep Mission Center's native graph series, alerts and interactions.
+ * GTK 4.20+.
+ */
+.mission-center-window {
+  --slmc-shell: #F8F7FA;
+  --slmc-surface: #FFFFFF;
+  --slmc-panel: #EFEBF3;
+  --slmc-ink: #383838;
+  --slmc-muted: #625B74;
+  --slmc-edge: #D9D3E2;
+  --slmc-accent: #625B74;
+  --slmc-on-accent: #FFFFFF;
+  --slmc-selection: #D5CDE5;
+  --slmc-selection-ink: #302B3A;
+  --slmc-hover: #E5E1EC;
+
+  --window-bg-color: var(--slmc-shell);
+  --window-fg-color: var(--slmc-ink);
+  --view-bg-color: var(--slmc-surface);
+  --view-fg-color: var(--slmc-ink);
+  --headerbar-bg-color: var(--slmc-panel);
+  --headerbar-fg-color: var(--slmc-ink);
+  --headerbar-backdrop-color: var(--slmc-shell);
+  --sidebar-bg-color: var(--slmc-panel);
+  --sidebar-fg-color: var(--slmc-ink);
+  --sidebar-backdrop-color: var(--slmc-panel);
+  --sidebar-border-color: var(--slmc-edge);
+  --card-bg-color: var(--slmc-surface);
+  --card-fg-color: var(--slmc-ink);
+  --accent-bg-color: var(--slmc-accent);
+  --accent-fg-color: var(--slmc-on-accent);
+  --accent-color: var(--slmc-accent);
+  --popover-bg-color: var(--slmc-surface);
+  --popover-fg-color: var(--slmc-ink);
+  --border-color: var(--slmc-edge);
+  background-color: var(--slmc-shell);
+  color: var(--slmc-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .mission-center-window {
+    --slmc-shell: #25242A;
+    --slmc-surface: #303037;
+    --slmc-panel: #2C2B30;
+    --slmc-ink: #EEEAF3;
+    --slmc-muted: #B7B0C8;
+    --slmc-edge: #45424D;
+    --slmc-accent: #C7C2D9;
+    --slmc-on-accent: #25242A;
+    --slmc-selection: #51485F;
+    --slmc-selection-ink: #EEEAF3;
+    --slmc-hover: #3D3947;
+  }
+}
+
+/* Navigation and toolbar */
+.mission-center-window headerbar {
+  background-color: var(--slmc-panel);
+  color: var(--slmc-ink);
+  box-shadow: inset 0 -1px var(--slmc-edge);
+}
+.mission-center-window headerbar button,
+.mission-center-window headerbar entry {
+  border-radius: 9px;
+}
+.mission-center-window headerbar button:not(.destructive-action):not(.suggested-action):hover {
+  background-color: var(--slmc-hover);
+  color: var(--slmc-ink);
+}
+.mission-center-window .navigation-sidebar {
+  background-color: var(--slmc-panel);
+  color: var(--slmc-ink);
+}
+.mission-center-window .navigation-sidebar row {
+  border-radius: 10px;
+  margin: 2px 5px;
+}
+.mission-center-window .navigation-sidebar row:hover {
+  background-color: var(--slmc-hover);
+  color: var(--slmc-ink);
+}
+.mission-center-window .navigation-sidebar row:selected {
+  background-color: var(--slmc-selection);
+  color: var(--slmc-selection-ink);
+  box-shadow: inset 3px 0 var(--slmc-accent);
+}
+.mission-center-window .mission-center-performance-page,
+.mission-center-window .mission-center-apps-page,
+.mission-center-window .mission-center-services-page {
+  background-color: var(--slmc-shell);
+  color: var(--slmc-ink);
+}
+
+/* Native resource cards and groups */
+.mission-center-window .card,
+.mission-center-window list.boxed-list {
+  background-color: var(--slmc-surface);
+  color: var(--slmc-ink);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--slmc-edge);
+}
+.mission-center-window .mission-center-performance-page .title-1,
+.mission-center-window .mission-center-performance-page .title-2,
+.mission-center-window .mission-center-performance-page .title-3 {
+  color: var(--slmc-ink);
+}
+.mission-center-window .mission-center-performance-page .dim-label:not(.error):not(.warning) {
+  color: var(--slmc-muted);
+  opacity: 1;
+}
+
+/* Process and service lists — no changes to the native columns or actions */
+.mission-center-window .mission-center-apps-page columnview,
+.mission-center-window .mission-center-services-page columnview {
+  background-color: var(--slmc-surface);
+  color: var(--slmc-ink);
+}
+.mission-center-window columnview > header button {
+  background-color: var(--slmc-panel);
+  color: var(--slmc-muted);
+  font-weight: 600;
+  box-shadow: inset 0 -1px var(--slmc-edge);
+}
+.mission-center-window columnview > header button:hover {
+  background-color: var(--slmc-hover);
+  color: var(--slmc-ink);
+}
+.mission-center-window columnview row:hover {
+  background-color: var(--slmc-hover);
+}
+.mission-center-window columnview row:selected {
+  background-color: var(--slmc-selection);
+  color: var(--slmc-selection-ink);
+}
+
+/* Action controls, retaining native destructive and warning states */
+.mission-center-window button.suggested-action:not(:disabled):not(.destructive-action) {
+  background-color: var(--slmc-accent);
+  color: var(--slmc-on-accent);
+  border-radius: 9px;
+}
+.mission-center-window button.suggested-action:not(:disabled):not(.destructive-action):hover {
+  background-color: color-mix(in srgb, var(--slmc-accent) 85%, var(--slmc-on-accent));
+}
+.mission-center-window progressbar trough {
+  background-color: var(--slmc-edge);
+  border-radius: 7px;
+}
+.mission-center-window progressbar:not(.error):not(.warning) progress {
+  background-color: var(--slmc-accent);
+  border-radius: 7px;
+}
+.mission-center-window scrollbar slider {
+  background-color: color-mix(in srgb, var(--slmc-accent) 55%, var(--slmc-edge));
+  border-radius: 8px;
+}
+
+/* END SMOKY LAVENDER MISSION CENTER */
+
+/* BEGIN SMOKY LAVENDER NATIVE APP PALETTE */
+@define-color accent_bg_color #625B74;
+@define-color accent_fg_color #FFFFFF;
+@define-color accent_color #625B74;
+@define-color window_bg_color #F8F7FA;
+@define-color window_fg_color #383838;
+@define-color view_bg_color #FFFFFF;
+@define-color view_fg_color #383838;
+@define-color headerbar_bg_color #EDE9F2;
+@define-color headerbar_fg_color #383838;
+@define-color sidebar_bg_color #E8E3EE;
+@define-color sidebar_fg_color #383838;
+@define-color secondary_sidebar_bg_color #E8E3EE;
+@define-color secondary_sidebar_fg_color #383838;
+@define-color card_bg_color #FFFFFF;
+@define-color card_fg_color #383838;
+@define-color dialog_bg_color #F8F7FA;
+@define-color dialog_fg_color #383838;
+@define-color popover_bg_color #F8F7FA;
+@define-color popover_fg_color #383838;
+@define-color headerbar_backdrop_color #EDE9F2;
+@define-color sidebar_backdrop_color #E8E3EE;
+@define-color secondary_sidebar_backdrop_color #E8E3EE;
+:root {
+  --accent-bg-color: #625B74;
+  --accent-fg-color: #FFFFFF;
+  --accent-color: #625B74;
+  --window-bg-color: #F8F7FA;
+  --window-fg-color: #383838;
+  --view-bg-color: #FFFFFF;
+  --view-fg-color: #383838;
+  --headerbar-bg-color: #EDE9F2;
+  --headerbar-fg-color: #383838;
+  --sidebar-bg-color: #E8E3EE;
+  --sidebar-fg-color: #383838;
+  --secondary-sidebar-bg-color: #E8E3EE;
+  --secondary-sidebar-fg-color: #383838;
+  --card-bg-color: #FFFFFF;
+  --card-fg-color: #383838;
+  --dialog-bg-color: #F8F7FA;
+  --dialog-fg-color: #383838;
+  --popover-bg-color: #F8F7FA;
+  --popover-fg-color: #383838;
+  --headerbar-backdrop-color: #EDE9F2;
+  --sidebar-backdrop-color: #E8E3EE;
+  --secondary-sidebar-backdrop-color: #E8E3EE;
+}
+@media (prefers-color-scheme: dark) {
+@define-color accent_bg_color #C7C2D9;
+@define-color accent_fg_color #25242A;
+@define-color accent_color #C7C2D9;
+@define-color window_bg_color #25242A;
+@define-color window_fg_color #EEEAF3;
+@define-color view_bg_color #2C2B30;
+@define-color view_fg_color #EEEAF3;
+@define-color headerbar_bg_color #302D38;
+@define-color headerbar_fg_color #EEEAF3;
+@define-color sidebar_bg_color #302D38;
+@define-color sidebar_fg_color #EEEAF3;
+@define-color secondary_sidebar_bg_color #302D38;
+@define-color secondary_sidebar_fg_color #EEEAF3;
+@define-color card_bg_color #38353F;
+@define-color card_fg_color #EEEAF3;
+@define-color dialog_bg_color #302D38;
+@define-color dialog_fg_color #EEEAF3;
+@define-color popover_bg_color #302D38;
+@define-color popover_fg_color #EEEAF3;
+@define-color headerbar_backdrop_color #302D38;
+@define-color sidebar_backdrop_color #302D38;
+@define-color secondary_sidebar_backdrop_color #302D38;
+:root {
+  --accent-bg-color: #C7C2D9;
+  --accent-fg-color: #25242A;
+  --accent-color: #C7C2D9;
+  --window-bg-color: #25242A;
+  --window-fg-color: #EEEAF3;
+  --view-bg-color: #2C2B30;
+  --view-fg-color: #EEEAF3;
+  --headerbar-bg-color: #302D38;
+  --headerbar-fg-color: #EEEAF3;
+  --sidebar-bg-color: #302D38;
+  --sidebar-fg-color: #EEEAF3;
+  --secondary-sidebar-bg-color: #302D38;
+  --secondary-sidebar-fg-color: #EEEAF3;
+  --card-bg-color: #38353F;
+  --card-fg-color: #EEEAF3;
+  --dialog-bg-color: #302D38;
+  --dialog-fg-color: #EEEAF3;
+  --popover-bg-color: #302D38;
+  --popover-fg-color: #EEEAF3;
+  --headerbar-backdrop-color: #302D38;
+  --sidebar-backdrop-color: #302D38;
+  --secondary-sidebar-backdrop-color: #302D38;
+}
+}
+/* END SMOKY LAVENDER NATIVE APP PALETTE */
+
+/* BEGIN SMOKY LAVENDER UTILITY REFINEMENTS */
+:root {
+  --lavender-selection-bg: #DDD7E8;
+  --lavender-selection-fg: #383838;
+  --lavender-hover-bg: #EDE9F2;
+  --lavender-outline: #D5CDDF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lavender-selection-bg: #4A4558;
+    --lavender-selection-fg: #EEEAF3;
+    --lavender-hover-bg: #393541;
+    --lavender-outline: #514B5F;
+  }
+}
+headerbar {
+  background-color: var(--headerbar-bg-color);
+  color: var(--headerbar-fg-color);
+}
+list.boxed-list {
+  border-radius: 12px;
+  background-color: var(--card-bg-color);
+  color: var(--card-fg-color);
+}
+.navigation-sidebar row:selected, placessidebar row:selected {
+  background-color: var(--lavender-selection-bg);
+  color: var(--lavender-selection-fg);
+  border-radius: 9px;
+}
+row.activatable:hover:not(:selected) {
+  background-color: var(--lavender-hover-bg);
+}
+button.suggested-action:not(:disabled) {
+  background-image: none;
+  background-color: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+}
+button.suggested-action:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--accent-bg-color) 88%, var(--accent-fg-color));
+}
+switch:checked:not(:disabled) {
+  background-color: var(--accent-bg-color);
+}
+scale highlight, progressbar progress {
+  background-color: var(--accent-bg-color);
+}
+popover > contents {
+  background-color: var(--popover-bg-color);
+  color: var(--popover-fg-color);
+}
+/* END SMOKY LAVENDER UTILITY REFINEMENTS */

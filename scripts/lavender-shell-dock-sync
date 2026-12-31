@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+MODE="${1:-auto}"
+DOCK="/org/gnome/shell/extensions/dhruva"
+
+if [[ "$MODE" == "auto" ]]; then
+    if [[ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-dark'" ]]; then
+        MODE="dark"
+    else
+        MODE="light"
+    fi
+fi
+
+color() {
+    dconf write "$DOCK/$1" "'$2'"
+}
+
+if [[ "$MODE" == "light" ]]; then
+
+    dconf write /org/gnome/shell/extensions/user-theme/name "'Smoky-Lavender-Pearl-Shell'"
+
+    color background-color '#F8F7FA'
+    color background-gradient-color '#E5E1EC'
+    color stroke-color '#7C788C'
+    color indicator-color '#625B74'
+    color separator-color '#7C788C'
+    color desktop-btn-color '#625B74'
+    color grid-icon-color '#383838'
+
+elif [[ "$MODE" == "dark" ]]; then
+
+    dconf write /org/gnome/shell/extensions/user-theme/name "'Smoky-Lavender-Midnight-Shell'"
+
+    color background-color '#25242A'
+    color background-gradient-color '#383640'
+    color stroke-color '#C7C2D9'
+    color indicator-color '#C7C2D9'
+    color separator-color '#C7C2D9'
+    color desktop-btn-color '#C7C2D9'
+    color grid-icon-color '#EEEAF3'
+
+fi
+
+echo "Lavender shell and dock: $MODE"

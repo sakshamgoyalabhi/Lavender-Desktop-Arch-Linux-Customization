@@ -1,0 +1,8 @@
+google-chrome
+visual-studio-code-bin
+spotify
+spicetify-cli
+astra-music-bin
+ai.storyteller.photocraft
+ai.storyteller.lightcraft
+zsh-theme-powerlevel10k

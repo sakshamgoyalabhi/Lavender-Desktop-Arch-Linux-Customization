@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Astra Lavender
+Comment=Smoky Lavender Music Player
+Exec=@HOME@/.local/bin/astra-lavender
+Icon=@HOME@/.local/share/astra-lavender-managed/Astra_Lavender_Icon.png
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Player;

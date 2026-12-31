@@ -1,0 +1,7 @@
+{
+  "uuid": "lavender-apps@local",
+  "name": "Lavender App Launcher",
+  "description": "Application grid shortcut for the GNOME top bar",
+  "shell-version": ["51"],
+  "version": 1
+}

@@ -1,0 +1,234 @@
+/* Lavender Studio — original Smoky Lavender desktop theme.
+   Native Spotify layout remains responsive. Local art, no scripts or trackers. */
+:root {
+  --ls-radius: 15px;
+  --ls-control-radius: 10px;
+  --ls-border: color-mix(in srgb, var(--spice-subtext) 18%, transparent);
+  --ls-panel: color-mix(in srgb, var(--spice-card) 86%, transparent);
+  --ls-hover: color-mix(in srgb, var(--spice-button) 13%, var(--spice-card));
+  --ls-active: color-mix(in srgb, var(--spice-button) 24%, var(--spice-sidebar));
+  --ls-shadow: color-mix(in srgb, var(--spice-shadow) 20%, transparent);
+  --ls-art: url("./smoky-lavender-art/wallpaper.png");
+  --ls-veil: linear-gradient(95deg,
+    color-mix(in srgb, var(--spice-main) 96%, transparent) 0%,
+    color-mix(in srgb, var(--spice-main) 85%, transparent) 42%,
+    color-mix(in srgb, var(--spice-main) 56%, transparent) 76%,
+    color-mix(in srgb, var(--spice-main) 48%, transparent) 100%);
+}
+
+/* Main workspace — dark/light veil preserves text legibility. */
+body, .Root__top-container, .Root__main-view, .main-nowPlayingBar-container {
+  font-family: Inter, "Noto Sans", system-ui, sans-serif;
+}
+.Root__main-view,
+body:not(:has(.Root__main-view)) [data-testid="main-view-container"] {
+  background-color: var(--spice-main) !important;
+  background-image: var(--ls-veil), var(--ls-art) !important;
+  background-position: right center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  border-radius: var(--ls-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--ls-border);
+}
+.Root__main-view .main-view-container,
+.Root__main-view [data-testid="main-view-container"],
+.Root__main-view .main-view-container__scroll-node,
+.Root__main-view .main-view-container__scroll-node-child,
+[data-testid="main-view-container"] .main-view-container__scroll-node,
+[data-testid="main-view-container"] .main-view-container__scroll-node-child {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Navigation and library — quiet, consistent surfaces. */
+.Root__globalNav, [data-testid="global-nav"] {
+  background-color: var(--spice-main) !important;
+}
+.Root__nav-bar,
+.main-yourLibraryX-libraryContainer,
+[data-testid="left-sidebar"],
+.Root__right-sidebar {
+  background-color: var(--spice-sidebar) !important;
+  border-radius: var(--ls-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--ls-border);
+}
+.main-yourLibraryX-libraryContainer .main-yourLibraryX-header,
+.main-yourLibraryX-header {
+  border-bottom: 1px solid var(--ls-border);
+}
+.main-yourLibraryX-navItems,
+.main-yourLibraryX-libraryRootlist {
+  background-color: transparent !important;
+}
+.main-yourLibraryX-libraryContainer [role="row"] {
+  border-radius: var(--ls-control-radius);
+}
+.main-yourLibraryX-libraryContainer [role="row"]:hover {
+  background-color: var(--ls-hover) !important;
+}
+.main-yourLibraryX-libraryContainer [aria-selected="true"],
+.main-yourLibraryX-libraryContainer [aria-current="page"] {
+  background-color: var(--ls-active) !important;
+  color: var(--spice-text) !important;
+  border-radius: var(--ls-control-radius);
+}
+.main-globalNav-searchInput,
+[data-testid="search-input"],
+.main-topBar-searchBar input {
+  border-radius: 999px !important;
+  border: 1px solid var(--ls-border) !important;
+  background-color: var(--spice-main-elevated) !important;
+  color: var(--spice-text) !important;
+  box-shadow: 0 2px 12px var(--ls-shadow);
+}
+.main-globalNav-searchInput:focus-within,
+[data-testid="search-input"]:focus,
+.main-topBar-searchBar input:focus {
+  border-color: var(--spice-button) !important;
+}
+.main-topBar-background {
+  background-color: color-mix(in srgb, var(--spice-main) 94%, transparent) !important;
+}
+.main-topBar-overlay {
+  background: transparent !important;
+}
+
+/* Hierarchy, album collections and cards. */
+.main-type-alto,
+.main-type-canon,
+.main-entityHeader-title,
+[data-testid="entityTitle"] {
+  letter-spacing: -0.035em;
+}
+.main-shelf-header,
+.main-shelf-headerTitle {
+  letter-spacing: -0.02em;
+}
+.main-card-card,
+[data-testid="card-container"] {
+  border-radius: var(--ls-radius) !important;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+.Root__main-view .main-card-card,
+.Root__main-view [data-testid="card-container"] {
+  background-color: var(--ls-panel) !important;
+  box-shadow: inset 0 0 0 1px var(--ls-border);
+}
+.Root__main-view .main-card-card:hover,
+.Root__main-view [data-testid="card-container"]:hover,
+.main-card-card:focus-within {
+  background-color: var(--ls-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--ls-border), 0 8px 22px var(--ls-shadow);
+}
+.main-card-imageImage,
+.main-card-imageContainer,
+.main-coverSlotCollapsed-container img,
+[data-testid="now-playing-widget"] img {
+  border-radius: var(--ls-control-radius) !important;
+}
+/* Keep circular artist imagery circular. */
+.main-card-imageContainer.main-card-round,
+.main-card-imageImage.main-card-round {
+  border-radius: 50% !important;
+}
+
+/* Playlist table — no modification to virtual row dimensions. */
+.main-trackList-trackListHeader {
+  background-color: color-mix(in srgb, var(--spice-main) 91%, transparent) !important;
+  border-bottom: 1px solid var(--ls-border) !important;
+}
+.main-trackList-trackListRow,
+[data-testid="tracklist-row"] {
+  border-radius: var(--ls-control-radius);
+}
+.main-trackList-trackListRow:hover,
+[data-testid="tracklist-row"]:hover {
+  background-color: var(--ls-hover) !important;
+}
+.main-trackList-trackListRow[aria-selected="true"],
+[data-testid="tracklist-row"][aria-selected="true"] {
+  background-color: var(--ls-active) !important;
+  box-shadow: inset 3px 0 var(--spice-button);
+}
+.main-trackList-playingIcon,
+.main-trackList-trackListRow[data-is-playing="true"] .main-trackList-rowTitle {
+  color: var(--spice-nav-active, var(--spice-button-active)) !important;
+}
+
+/* Playback dock — preserve progress, volume, queue and device controls. */
+.Root__now-playing-bar,
+.main-nowPlayingBar-container,
+[data-testid="now-playing-bar"] {
+  background-color: var(--spice-player) !important;
+  border-radius: var(--ls-radius) !important;
+}
+.Root__now-playing-bar {
+  box-shadow: inset 0 0 0 1px var(--ls-border), 0 -4px 18px var(--ls-shadow);
+}
+.main-nowPlayingBar-nowPlayingBar {
+  background-color: transparent !important;
+}
+.main-coverSlotCollapsed-container img,
+[data-testid="now-playing-widget"] img {
+  box-shadow: 0 4px 14px var(--ls-shadow);
+}
+.main-progressBar-progressBarBg,
+.main-progressBar-progressBarFill {
+  border-radius: 999px !important;
+}
+.main-progressBar-progressBarFill {
+  background-color: var(--spice-button-active) !important;
+}
+button[data-testid="control-button-playpause"] {
+  border-radius: 50% !important;
+  background-color: var(--spice-button) !important;
+  color: var(--spice-main) !important;
+}
+button[data-testid="control-button-playpause"]:hover {
+  background-color: var(--spice-button-active) !important;
+}
+
+/* Popovers, menus and accessibility. */
+.main-contextMenu-menu,
+[data-testid="context-menu"] {
+  background-color: var(--spice-main-elevated) !important;
+  color: var(--spice-text) !important;
+  border: 1px solid var(--ls-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px var(--ls-shadow);
+}
+.main-contextMenu-menuItem {
+  border-radius: 8px;
+}
+.main-contextMenu-menuItem:hover {
+  background-color: var(--ls-hover) !important;
+}
+:focus-visible {
+  outline-color: var(--spice-button-active);
+  outline-offset: 2px;
+}
+* {
+  scrollbar-color: color-mix(in srgb, var(--spice-subtext) 36%, transparent) transparent;
+}
+
+/* At smaller window sizes, favor content over visual ornament. */
+@media (max-width: 1050px) {
+  :root {
+    --ls-radius: 11px;
+    --ls-veil: linear-gradient(90deg,
+      color-mix(in srgb, var(--spice-main) 96%, transparent),
+      color-mix(in srgb, var(--spice-main) 72%, transparent));
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --ls-radius: 8px;
+    --ls-veil: linear-gradient(
+      color-mix(in srgb, var(--spice-main) 91%, transparent),
+      color-mix(in srgb, var(--spice-main) 91%, transparent));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-card-card,
+  [data-testid="card-container"] { transition: none !important; }
+}

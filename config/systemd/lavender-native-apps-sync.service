@@ -1,0 +1,12 @@
+# Managed by Smoky Lavender native applications
+[Unit]
+Description=Smoky Lavender native application appearance sync
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/lavender-native-apps-sync --watch
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

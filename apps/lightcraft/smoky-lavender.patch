@@ -1,0 +1,171 @@
+diff --git a/crates/ui-egui/src/theme.rs b/crates/ui-egui/src/theme.rs
+index 7f3cbfe..8c34dfa 100644
+--- a/crates/ui-egui/src/theme.rs
++++ b/crates/ui-egui/src/theme.rs
+@@ -356,12 +356,50 @@ impl Default for Tokens {
+ }
+ 
+ impl Tokens {
+-    /// The tokens of `kind`. Metrics are shared; only colours change.
++    /// The tokens of `kind`. Lavender Studio themes also tune workspace metrics.
+     pub fn for_kind(kind: ThemeKind) -> Tokens {
+         let rgb = |v: u32| Color32::from_rgb((v >> 16) as u8, (v >> 8) as u8, v as u8);
+         let base = Tokens::default();
+         match kind {
+-            ThemeKind::Charcoal => base,
++            // Smoky Lavender custom palette (Charcoal / Paper)
++            ThemeKind::Charcoal => Tokens {
++                chrome: rgb(0x303037),
++                canvas: rgb(0x202020),
++                grid_bg: rgb(0x242424),
++                cell: rgb(0x303037),
++                cell_selected: rgb(0x43404b),
++                skeleton: rgb(0x383640),
++                divider: rgb(0x45424d),
++                inset: rgb(0x393741),
++                field: rgb(0x25242a),
++                field_border: rgb(0x5e596a),
++                button: rgb(0x403d49),
++                button_border: rgb(0x7c788c),
++                hover: rgb(0x4b4854),
++                pressed: rgb(0x595959),
++                tool_active: rgb(0x3e3458),
++                text: rgb(0xeeeaf3),
++                text_label: rgb(0xd6d1e3),
++                text_dim: rgb(0xc7c2d9),
++                text_disabled: rgb(0x777381),
++                icon: rgb(0xc7c2d9),
++                track: rgb(0x7c788c),
++                thumb: rgb(0xc7c2d9),
++                thumb_hover: rgb(0xeeeaf3),
++                accent: rgb(0x6c657d),
++                focus: rgb(0xc7c2d9),
++                error: rgb(0xf2847b),
++                ring_active: rgb(0xeeeaf3),
++                plot_red: rgb(0xf05a5a),
++                plot_blue: rgb(0x588eff),
++                // Lavender Studio: roomier photographic workspace.
++                top_bar_h: 44.0,
++                bottom_bar_h: 50.0,
++                panel_w: 300.0,
++                slider_row_h: 46.0,
++                section_h: 58.0,
++                ..base
++            },
+             ThemeKind::Midnight => Tokens {
+                 chrome: rgb(0x161616),
+                 canvas: rgb(0x0a0a0a),
+@@ -424,34 +462,34 @@ impl Tokens {
+                 ..base
+             },
+             ThemeKind::Paper => Tokens {
+-                ring_active: rgb(0x141414),
++                ring_active: rgb(0x383838),
+                 ring_inner: rgb(0xffffff),
+                 ring_selected: rgb(0x4a4a4a),
+-                chrome: rgb(0xfafafa),
+-                canvas: rgb(0xececec),
+-                grid_bg: rgb(0xf2f2f2),
+-                cell: rgb(0xe8e8e8),
+-                cell_selected: rgb(0xd2d2d2),
+-                skeleton: rgb(0xbcbcbc),
+-                divider: rgb(0xe0e0e0),
+-                inset: rgb(0xf0f0f0),
+-                field: rgb(0xffffff),
+-                field_border: rgb(0xcccccc),
+-                button: rgb(0xebebeb),
+-                button_border: rgb(0xc6c6c6),
+-                hover: rgb(0xdcdcdc),
+-                pressed: rgb(0xc6c6c6),
+-                tool_active: rgb(0xc5d9f1),
+-                text: rgb(0x161616),
+-                text_label: rgb(0x343434),
+-                text_dim: rgb(0x5a5a5a),
+-                text_disabled: rgb(0xababab),
+-                icon: rgb(0x585858),
+-                track: rgb(0xbdbdbd),
+-                thumb: rgb(0x606060),
+-                thumb_hover: rgb(0x202020),
+-                accent: rgb(0x0a62d0),
+-                focus: rgb(0x0a62d0),
++                chrome: rgb(0xf0eef4),
++                canvas: rgb(0xd6d6d6),
++                grid_bg: rgb(0xe5e1ec),
++                cell: rgb(0xe8e5ee),
++                cell_selected: rgb(0xc7c2d9),
++                skeleton: rgb(0xb8b3c3),
++                divider: rgb(0xd3cfde),
++                inset: rgb(0xe5e1ec),
++                field: rgb(0xf8f7fa),
++                field_border: rgb(0xb5b0c0),
++                button: rgb(0xe3dfea),
++                button_border: rgb(0xa39bad),
++                hover: rgb(0xd1ccd9),
++                pressed: rgb(0xb3b3b3),
++                tool_active: rgb(0xd4cbe7),
++                text: rgb(0x383838),
++                text_label: rgb(0x45414e),
++                text_dim: rgb(0x514b60),
++                text_disabled: rgb(0x8c8c8c),
++                icon: rgb(0x625b74),
++                track: rgb(0xb6b0c1),
++                thumb: rgb(0x7c788c),
++                thumb_hover: rgb(0x625b74),
++                accent: rgb(0x625b74),
++                focus: rgb(0x625b74),
+                 star: rgb(0x3a3a3a),
+                 pick: rgb(0x2a2a2a),
+                 reject: rgb(0xc83434),
+@@ -463,6 +501,12 @@ impl Tokens {
+                 plot_red: rgb(0xb82020),
+                 plot_green: rgb(0x1c7034),
+                 plot_blue: rgb(0x1f5bc4),
++                // Lavender Studio: roomier photographic workspace.
++                top_bar_h: 44.0,
++                bottom_bar_h: 50.0,
++                panel_w: 300.0,
++                slider_row_h: 46.0,
++                section_h: 58.0,
+                 ..base
+             },
+         }
+@@ -896,14 +940,15 @@ pub fn apply_kind(ctx: &egui::Context, kind: ThemeKind) {
+         d.insert_temp(theme_id(), kind);
+     });
+     let dark = kind.is_dark();
++    let lavender_studio = matches!(kind, ThemeKind::Charcoal | ThemeKind::Paper);
+     let mut v = if dark { Visuals::dark() } else { Visuals::light() };
+     v.panel_fill = t.chrome;
+     v.window_fill = t.chrome;
+     v.extreme_bg_color = t.field;
+     v.faint_bg_color = t.inset;
+     v.window_stroke = Stroke::new(1.0, t.button_border);
+-    v.window_corner_radius = CornerRadius::same(6);
+-    v.menu_corner_radius = CornerRadius::same(6);
++    v.window_corner_radius = CornerRadius::same(if lavender_studio { 9 } else { 6 });
++    v.menu_corner_radius = CornerRadius::same(if lavender_studio { 9 } else { 6 });
+     v.selection.bg_fill = t.accent.gamma_multiply(0.6);
+     v.selection.stroke = Stroke::new(1.0, t.accent);
+     v.override_text_color = Some(t.text_label);
+@@ -921,7 +966,7 @@ pub fn apply_kind(ctx: &egui::Context, kind: ThemeKind) {
+     ] {
+         widget.bg_fill = fill;
+         widget.weak_bg_fill = fill;
+-        widget.corner_radius = CornerRadius::same(4);
++        widget.corner_radius = CornerRadius::same(if lavender_studio { 6 } else { 4 });
+         widget.fg_stroke = Stroke::new(1.0, t.text_label);
+     }
+     w.noninteractive.bg_stroke = Stroke::new(1.0, t.divider);
+@@ -935,9 +980,9 @@ pub fn apply_kind(ctx: &egui::Context, kind: ThemeKind) {
+         // its own, which the framework's measuring run lays out a second time in the same pass. Labels that should be
+         // copyable say so with `Label::selectable(true)`.
+         s.interaction.selectable_labels = false;
+-        s.spacing.item_spacing = egui::vec2(6.0, 4.0);
+-        s.spacing.button_padding = egui::vec2(8.0, 3.0);
+-        s.spacing.interact_size.y = 22.0;
++        s.spacing.item_spacing = if lavender_studio { egui::vec2(8.0, 5.0) } else { egui::vec2(6.0, 4.0) };
++        s.spacing.button_padding = if lavender_studio { egui::vec2(9.0, 4.0) } else { egui::vec2(8.0, 3.0) };
++        s.spacing.interact_size.y = if lavender_studio { 24.0 } else { 22.0 };
+         // egui's own text styles, for the egui widgets that read them: exact sizes, not LightCraft text (that takes
+         // its size from the type roles)
+         s.text_styles.insert(egui::TextStyle::Body, FontId::proportional(13.0));
