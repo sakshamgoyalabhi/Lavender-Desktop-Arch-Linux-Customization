@@ -450,3 +450,11 @@ popover > contents {
   color: var(--popover-fg-color);
 }
 /* END SMOKY LAVENDER UTILITY REFINEMENTS */
+
+/* Smoky Lavender signature window controls */
+windowcontrols > button.close > image { background-image: none; background-color: #e8a18f; color: #25242a; border-radius: 50%; box-shadow: none; }
+windowcontrols > button.close:hover > image { background-color: #eeeaf3; color: #25242a; }
+windowcontrols > button.minimize > image { background-image: none; background-color: #c7c2d9; color: #25242a; border-radius: 50%; box-shadow: none; }
+windowcontrols > button.minimize:hover > image { background-color: #eeeaf3; color: #25242a; }
+windowcontrols > button.maximize > image { background-image: none; background-color: #a09ab5; color: #25242a; border-radius: 50%; box-shadow: none; }
+windowcontrols > button.maximize:hover > image { background-color: #eeeaf3; color: #25242a; }

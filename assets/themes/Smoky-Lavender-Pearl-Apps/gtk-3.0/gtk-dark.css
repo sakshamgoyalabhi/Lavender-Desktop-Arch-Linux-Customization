@@ -12285,3 +12285,14 @@ button.suggested-action { background-image: none; background-color: #625B74; col
 button.suggested-action:disabled { opacity: 0.55; }
 switch:checked { background-color: #625B74; }
 scale highlight, progressbar progress { background-color: #625B74; }
+
+/* Smoky Lavender signature window controls */
+button.titlebutton.close { background-image: none; background-color: #e8a18f; color: #25242a; border-radius: 50%; box-shadow: none; }
+button.titlebutton.close:hover { background-color: #eeeaf3; color: #25242a; }
+button.titlebutton.close > image { opacity: 1; color: #25242a; -gtk-icon-shadow: none; }
+button.titlebutton.minimize { background-image: none; background-color: #c7c2d9; color: #25242a; border-radius: 50%; box-shadow: none; }
+button.titlebutton.minimize:hover { background-color: #eeeaf3; color: #25242a; }
+button.titlebutton.minimize > image { opacity: 1; color: #25242a; -gtk-icon-shadow: none; }
+button.titlebutton.maximize { background-image: none; background-color: #a09ab5; color: #25242a; border-radius: 50%; box-shadow: none; }
+button.titlebutton.maximize:hover { background-color: #eeeaf3; color: #25242a; }
+button.titlebutton.maximize > image { opacity: 1; color: #25242a; -gtk-icon-shadow: none; }
