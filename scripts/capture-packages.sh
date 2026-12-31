@@ -11,6 +11,10 @@ grep -E "$pattern" metadata/current-native-packages.txt > metadata/manual-system
 grep -E "$pattern" metadata/current-foreign-packages.txt >> metadata/manual-system-packages.txt || :
 grep -Ev "$pattern" metadata/current-native-packages.txt > metadata/restore-native-packages.txt || :
 grep -Ev "$pattern" metadata/current-foreign-packages.txt > metadata/restore-foreign-packages.txt || :
+# Do not reinstall the four terminal emulators replaced by Kitty.
+for f in metadata/restore-native-packages.txt metadata/restore-foreign-packages.txt; do
+ sed -i -E '/^(alacritty|foot|gnome-console|konsole)$/d' "$f"
+done
 if command -v flatpak >/dev/null; then
  flatpak list --app --columns=application,origin | sort -u > metadata/current-flatpaks.tsv
 else : > metadata/current-flatpaks.tsv; fi

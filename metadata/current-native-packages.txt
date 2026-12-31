@@ -1,7 +1,6 @@
 7zip
 accountsservice
 adw-gtk-theme
-alacritty
 alsa-firmware
 alsa-plugins
 alsa-utils
@@ -77,7 +76,6 @@ ffmpegthumbnailer
 file-roller
 firefox
 fish
-foot
 frameworkintegration
 fsarchiver
 ftxui-git
@@ -95,7 +93,6 @@ gnome-characters
 gnome-clocks
 gnome-color-manager
 gnome-connections
-gnome-console
 gnome-contacts
 gnome-control-center
 gnome-disk-utility
@@ -159,7 +156,6 @@ iwd
 jfsutils
 jq
 kitty
-konsole
 lazygit
 less
 lib32-vulkan-icd-loader

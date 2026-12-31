@@ -90,6 +90,7 @@ def core(compatible):
  else:say('Saved GTK4 CSS incompatible; previous GTK4 settings retained.')
  if not (HOME/'.config/gtk-3.0/settings.ini').exists():write('.config/gtk-3.0/settings.ini','[Settings]\ngtk-icon-theme-name=Smoky-Lavender\ngtk-cursor-theme-name=capitaine-cursors-light\n')
  files(ROOT/'config/kitty',HOME/'.config/kitty',True)
+ cp('config/gnome/xdg-terminals.list','.config/xdg-terminals.list')
  files(ROOT/'config/fastfetch',HOME/'.config/fastfetch',True)
  for n in ('Anime_Girl.jpg','logo-fixed.png','logo-trimmed.png'):cp('assets/wallpapers/'+n,'.config/fastfetch/'+n)
  apply_settings(compatible);extensions(compatible)

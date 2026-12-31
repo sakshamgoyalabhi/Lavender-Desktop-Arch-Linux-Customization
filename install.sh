@@ -50,6 +50,10 @@ if (( aur && packages )); then
   fi
 fi
 python3 "$ROOT/scripts/install.py"
+# Full restoration also offers to remove the superseded terminal emulators.
+if (( snapshot && packages )); then
+  bash "$ROOT/scripts/kitty-only.sh"
+fi
 if (( lightcraft )); then bash "$ROOT/scripts/build-lightcraft.sh" || echo 'LightCraft build skipped/failed; original unchanged.'; fi
 if (( gdm )); then bash "$ROOT/scripts/install-gdm.sh" || echo 'GDM customization skipped/stopped safely; see README.'; fi
 echo 'Done. Save work and log out/in. Backup: ~/.local/state/lavender-restore/'

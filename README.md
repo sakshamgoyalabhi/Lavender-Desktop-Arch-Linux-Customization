@@ -7,7 +7,7 @@
 **A cohesive, macOS-inspired GNOME desktop for Arch-based Linux.**
 
 <p align="center">
-  <img src="docs/graphics/restore-overview.svg" alt="305 packages selected for restoration, 2871 adapted icons, two adaptive themes" width="100%">
+  <img src="docs/graphics/restore-overview.svg" alt="301 packages selected for restoration, 2871 adapted icons, two adaptive themes" width="100%">
 </p>
 
 **GNOME 51 · Arch Linux / CachyOS · Wayland · x86-64**
@@ -22,7 +22,7 @@
 | --- | --- |
 | Desktop | Coordinated Shell, dock, icons, cursors and extensions |
 | Adaptive appearance | Automatic day/night switching and synchronized application colors |
-| Terminal | Kitty split session, adaptive Fastfetch artwork and Powerlevel10k |
+| Terminal | Kitty-only terminal setup, adaptive Fastfetch artwork and Powerlevel10k |
 | System apps | GTK3/GTK4 styling, calculator, text editor and software store |
 | Media and productivity | Spotify, Chrome, Astra, VS Code and optional photo tools |
 | System feedback | High-contrast volume, mute and brightness overlays |
@@ -99,6 +99,19 @@ systemctl --user status lavender-native-apps-sync.service
 ```
 
 Expected icon theme: `Smoky-Lavender`. Review `~/.lavender-missing-packages.txt` if the installer reports unavailable packages. Reopen apps to load their new styling.
+
+## Kitty-only terminal setup
+
+GNOME uses Kitty by default, including XDG terminal selection. The existing Kitty configuration, Zsh and Fastfetch are retained. The captured package restoration lists exclude Alacritty, Foot, GNOME Console and Konsole. Full or snapshot installation offers dependency-checked removal of these four packages if already installed; pacman asks for confirmation. No forced removal is used. Dolphin may lose its optional Konsole integration.
+
+Verify the configured default:
+
+```bash
+gsettings get org.gnome.desktop.default-applications.terminal exec
+cat ~/.config/xdg-terminals.list
+```
+
+Expected: `'kitty'` and `kitty.desktop`.
 
 ## Keep your snapshot current
 

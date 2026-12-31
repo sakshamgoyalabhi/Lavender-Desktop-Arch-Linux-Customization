@@ -101,5 +101,7 @@
   "/org/gnome/TextEditor/highlight-current-line": "true",
   "/org/gnome/TextEditor/wrap-text": "true",
   "/org/gnome/TextEditor/show-right-margin": "false",
-  "/org/gnome/TextEditor/show-map": "false"
+  "/org/gnome/TextEditor/show-map": "false",
+  "/org/gnome/desktop/default-applications/terminal/exec": "'kitty'",
+  "/org/gnome/desktop/default-applications/terminal/exec-arg": "'-e'"
 }
