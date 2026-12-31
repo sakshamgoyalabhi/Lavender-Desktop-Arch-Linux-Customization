@@ -6,9 +6,15 @@
 
 **A cohesive, macOS-inspired GNOME desktop for Arch-based Linux.**
 
-GNOME 51 · CachyOS · Wayland · Pearl Day / Midnight Lavender
+<p align="center">
+  <img src="docs/graphics/restore-overview.svg" alt="305 packages selected for restoration, 2871 adapted icons, two adaptive themes" width="100%">
+</p>
 
-[Installation](#installation) · [Features](#features) · [Wallpaper previews](#wallpaper-previews) · [Compatibility](#compatibility-and-gdm)
+**GNOME 51 · Arch Linux / CachyOS · Wayland · x86-64**
+
+> Your desktop, rebuilt from one repository. Restore the application inventory and exported visual configuration without copying private account data.
+
+[Quick start](#installation) · [Features](#features) · [Wallpaper previews](#wallpaper-previews) · [Maintenance](#keep-your-snapshot-current) · [Recovery](#privacy-backups-and-redistribution)
 
 ## Features
 
@@ -48,29 +54,66 @@ Tested source: GNOME Shell 51.2, GTK 3.24.52 / 4.24.2, x86-64. This is a customi
 
 ## Installation
 
-1. Keep this repository or its export on a drive you will not erase.
-2. Install Arch/CachyOS, GNOME and GDM. Log into GNOME and update the system normally.
-3. Open a terminal in the extracted repository:
+### 01 — Before formatting
 
-```
+- Copy the entire repository to an external drive or a private remote that you can access after reinstalling.
+- Back up personal files separately. This repository is not a disk image.
+- Review the hardware-specific package list in `metadata/manual-system-packages.txt`.
+
+### 02 — Prepare the new system
+
+Install Arch Linux or CachyOS with GNOME and GDM. Log into the GNOME desktop as your normal user. Update the system using your distribution's supported procedure. Install a trusted AUR helper if you want AUR applications restored.
+
+### 03 — Verify and restore
+
+Open a terminal in the copied repository directory.
+
+```bash
 chmod +x install.sh
+./install.sh --check
+sha256sum -c metadata/SHA256SUMS --quiet
 ./install.sh --full
 ```
 
-Review package-manager, AUR and administrator prompts. Save your work and log out/in or reboot when finished.
+Review sudo, package-manager and AUR prompts. Allow time for downloads and optional builds. Log out and back in when finished.
 
-The default ./install.sh applies the user-level desktop and application themes and available official packages without modifying GDM. Use ./install.sh --no-packages if prerequisites are installed. Run ./install.sh --check for a non-mutating sanity check, or bash scripts/verify.sh to verify checksums.
+### Choose your installation mode
 
-### Installer options
-
-| Flag | Purpose |
+| Command | What it does |
 | --- | --- |
-| `--full` | Include AUR apps, GDM and LightCraft |
-| `--no-packages` | Skip official package installation |
-| `--aur` | Attempt optional packages |
-| `--gdm` | Apply compatible login-screen customization |
-| `--lightcraft` | Build the optional LightCraft patch |
-| `--check` | Non-mutating sanity check |
+| `./install.sh --full` | Full package snapshot, themes, AUR apps, GDM and LightCraft |
+| `./install.sh --snapshot` | Captured package inventory and desktop customization, without optional GDM/LightCraft |
+| `./install.sh` | Core desktop customization and curated official packages |
+| `./install.sh --no-packages` | Appearance only; prerequisites must already be installed |
+| `./install.sh --aur` | Attempt curated optional packages |
+| `./install.sh --gdm` | Include compatible login-screen customization |
+| `./install.sh --lightcraft` | Include optional LightCraft build |
+| `./install.sh --check` | Non-mutating payload and syntax validation |
+
+### 04 — Confirm your desktop
+
+```bash
+gsettings get org.gnome.desktop.interface icon-theme
+systemctl --user list-timers lavender-clock-theme.timer
+systemctl --user status lavender-native-apps-sync.service
+```
+
+Expected icon theme: `Smoky-Lavender`. Review `~/.lavender-missing-packages.txt` if the installer reports unavailable packages. Reopen apps to load their new styling.
+
+## Keep your snapshot current
+
+After installing or removing applications, run:
+
+```bash
+./scripts/capture-packages.sh
+python3 scripts/refresh-checksums.py
+./install.sh --check
+sha256sum -c metadata/SHA256SUMS --quiet
+git add metadata/
+git commit -m "Refresh desktop package inventory"
+```
+
+This refreshes package lists, not arbitrary application preferences or personal files. Review the changes before committing. Back up the repository again after updates.
 
 ## Repository contents
 
@@ -155,4 +198,4 @@ Window controls use signature circular coral (close), pearl lavender (minimize),
 
 `./install.sh --full` restores the captured package inventory in addition to the existing themes and settings. Run from a fully updated Arch-based GNOME installation. Package installation may request sudo and AUR build confirmation. Packages unavailable in the enabled repositories or AUR are reported; install vendor-only applications from their original sources. Hardware-specific and OS packages are recorded in metadata/manual-system-packages.txt and deliberately not automatically installed. Current package versions are recorded for reference, not pinned.
 
-Refresh the package inventory before a future reinstall with `./scripts/capture-packages.sh`. Then refresh checksums and commit the updated metadata. Personal files, credentials, browser profiles, untracked application binaries and arbitrary application settings are not captured.
+Refresh the package inventory before a future reinstall with `./scripts/capture-packages.sh`. Then follow the maintenance instructions above to refresh checksums and commit the updated metadata. Personal files, credentials, browser profiles, untracked application binaries and arbitrary application settings are not captured.
