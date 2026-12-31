@@ -150,3 +150,9 @@ Restore: `gsettings set org.gnome.desktop.interface icon-theme WhiteSur`
 Third-party icon artwork remains subject to upstream licensing.
 
 Window controls use signature circular coral (close), pearl lavender (minimize), and smoky lavender (maximize/restore) styling for GTK3 and GTK4. Applications with custom decorations may retain their own controls.
+
+## Full desktop package restoration
+
+`./install.sh --full` restores the captured package inventory in addition to the existing themes and settings. Run from a fully updated Arch-based GNOME installation. Package installation may request sudo and AUR build confirmation. Packages unavailable in the enabled repositories or AUR are reported; install vendor-only applications from their original sources. Hardware-specific and OS packages are recorded in metadata/manual-system-packages.txt and deliberately not automatically installed. Current package versions are recorded for reference, not pinned.
+
+Refresh the package inventory before a future reinstall with `./scripts/capture-packages.sh`. Then refresh checksums and commit the updated metadata. Personal files, credentials, browser profiles, untracked application binaries and arbitrary application settings are not captured.

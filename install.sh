@@ -3,16 +3,17 @@ set -euo pipefail
 cd -- "$(dirname -- "$(realpath -- "$0")")"
 ROOT="$PWD"
 if (( EUID == 0 )); then echo "Run as your normal desktop user, not root."; exit 1; fi
-packages=1; aur=0; gdm=0; lightcraft=0; check=0
+packages=1; aur=0; gdm=0; lightcraft=0; check=0; snapshot=0
 for x in "$@"; do
   case "$x" in
-    --full) aur=1; gdm=1; lightcraft=1 ;;
+    --full) aur=1; gdm=1; lightcraft=1; snapshot=1 ;;
+    --snapshot) snapshot=1 ;;
     --no-packages) packages=0 ;;
     --aur) aur=1 ;;
     --gdm) gdm=1 ;;
     --lightcraft) lightcraft=1 ;;
     --check|--dry-run) check=1; packages=0 ;;
-    --help|-h) echo 'Usage: ./install.sh [--full] [--no-packages] [--aur] [--gdm] [--lightcraft] [--check]'; exit 0 ;;
+    --help|-h) echo 'Usage: ./install.sh [--full] [--snapshot] [--no-packages] [--aur] [--gdm] [--lightcraft] [--check]'; exit 0 ;;
     *) echo "Unknown option: $x"; exit 2 ;;
   esac
 done
@@ -29,7 +30,8 @@ if (( packages )); then
   done < metadata/official-packages.txt
   if (("${#official[@]}")); then sudo pacman -S --needed "${official[@]}"; fi
 fi
-if (( aur )); then
+if (( snapshot && packages )); then bash "$ROOT/scripts/restore-packages.sh"; fi
+if (( aur && packages )); then
   group=()
   while IFS= read -r p; do
     [[ -z "$p" || "$p" == \#* ]] && continue
