@@ -1,5 +1,5 @@
 6b2c42c883a9a12c4e75bd477df1a469140d6ea5d164d4756d9f37beca419855  .gitignore
-3dba51df76cedc3d68ec53095f31496caf06bf4a18d62cc3b7b44213e670d218  README.md
+cd0886f76d444b496d3d4379355928694aa0ff6ddac2fdd0e0fae0d3ea8c2732  README.md
 3f45a7dc4c5583186e9f098971040a287d2489afec37bc0dfd11fd4d9afc54a4  apps/astra/Astra_Lavender_Icon.png
 5ff89b8451038cf7313d19b4f5f623be0bea6a0359f8f90eeda115bc608ab850  apps/astra/astra-lavender
 5c5e4be0185d2dbec7688b8f0735b0f1e2e8c71b2985f5f33681cd7ed6fcc20e  apps/astra/astra-lavender.desktop
@@ -74,7 +74,7 @@ ce056a2267a963b59164b9553bb6e64e6c0942f21d7e82b47458804efb726ffd  assets/themes/
 51f0ff6863a7c023c8959314a0763cb64afc4d79693c470d5d6b45733b20f135  assets/themes/Smoky-Lavender-Midnight-Shell/gnome-shell/assets/window-close-hover.svg
 3414b754dd909d51d5771556263e234b0d392f2d5faa1550c63ad138a8054847  assets/themes/Smoky-Lavender-Midnight-Shell/gnome-shell/assets/window-close-symbolic.svg
 c715f6a9d0babc0eb1e9051d02e96fe0e49cd85aca9e5a70eb9ebbd24b07bf5f  assets/themes/Smoky-Lavender-Midnight-Shell/gnome-shell/assets/window-close.svg
-2c3d250f6c1bb648a3de6d84b2202c706b2607632dbed03ed44dc7a43f279bfc  assets/themes/Smoky-Lavender-Midnight-Shell/gnome-shell/gnome-shell.css
+1be7cbb18a2bd4ebe5a6536beb20939f962878d82f094f6738cea2040737208b  assets/themes/Smoky-Lavender-Midnight-Shell/gnome-shell/gnome-shell.css
 ca836111f940940ff4f8738a496d110401b831bde76989252639b5d134748b27  assets/themes/Smoky-Lavender-Midnight-Shell/gnome-shell/icons/scalable/actions/carousel-arrow-back-symbolic.svg
 a4137e88b19d53a398ca50c1cc21cb2ecfe7cc8a0f932600322745103bd06891  assets/themes/Smoky-Lavender-Midnight-Shell/gnome-shell/icons/scalable/actions/carousel-arrow-next-symbolic.svg
 32133e60edd92364c8d3087391be228ec9df516dbcc81c474aa411c990ddeff9  assets/themes/Smoky-Lavender-Midnight-Shell/gnome-shell/icons/scalable/actions/carousel-arrow-previous-symbolic.svg
@@ -886,7 +886,7 @@ ff75eb2d0d20b3e7278dbea211735623e81da2ab3da98659eb8b303d4818e089  assets/themes/
 51f0ff6863a7c023c8959314a0763cb64afc4d79693c470d5d6b45733b20f135  assets/themes/Smoky-Lavender-Pearl-Shell/gnome-shell/assets/window-close-hover.svg
 3414b754dd909d51d5771556263e234b0d392f2d5faa1550c63ad138a8054847  assets/themes/Smoky-Lavender-Pearl-Shell/gnome-shell/assets/window-close-symbolic.svg
 c715f6a9d0babc0eb1e9051d02e96fe0e49cd85aca9e5a70eb9ebbd24b07bf5f  assets/themes/Smoky-Lavender-Pearl-Shell/gnome-shell/assets/window-close.svg
-c4f6dc9e0a3989cb492dd20a12b73fa57241936f2b9dc48222005cba4382a514  assets/themes/Smoky-Lavender-Pearl-Shell/gnome-shell/gnome-shell.css
+7ec0c8af4671e055552399fece690fb065fdce47af402d12890a89a556de2c40  assets/themes/Smoky-Lavender-Pearl-Shell/gnome-shell/gnome-shell.css
 ca836111f940940ff4f8738a496d110401b831bde76989252639b5d134748b27  assets/themes/Smoky-Lavender-Pearl-Shell/gnome-shell/icons/scalable/actions/carousel-arrow-back-symbolic.svg
 a4137e88b19d53a398ca50c1cc21cb2ecfe7cc8a0f932600322745103bd06891  assets/themes/Smoky-Lavender-Pearl-Shell/gnome-shell/icons/scalable/actions/carousel-arrow-next-symbolic.svg
 32133e60edd92364c8d3087391be228ec9df516dbcc81c474aa411c990ddeff9  assets/themes/Smoky-Lavender-Pearl-Shell/gnome-shell/icons/scalable/actions/carousel-arrow-previous-symbolic.svg

@@ -5918,3 +5918,44 @@ StWidget.focused .app-grid-running-dot {
     color: #FFFFFF !important;
 }
 /* END SMOKY LAVENDER DESKTOP PANEL AND CALENDAR */
+
+/* BEGIN SMOKY LAVENDER ACCESSIBLE OSD */
+/* Volume, mute, brightness and other native GNOME on-screen displays. */
+.osd-window {
+  background-color: #F8F7FA !important;
+  color: #383838 !important;
+  border: 1px solid #C7C2D9;
+  border-radius: 24px;
+  padding: 12px 18px;
+  spacing: 12px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.30);
+  text-shadow: none;
+}
+.osd-window StIcon {
+  color: #383838 !important;
+  -st-icon-style: symbolic;
+  icon-size: 32px;
+}
+.osd-window StLabel, .osd-window .osd-monitor-label {
+  color: #383838 !important;
+  text-shadow: none;
+}
+.osd-window .level {
+  height: 6px;
+  min-width: 180px;
+  color: #383838;
+  background-color: #D9D3E3;
+  border-radius: 4px;
+  -barlevel-height: 6px;
+  -barlevel-background-color: #D9D3E3;
+  -barlevel-active-background-color: #625B74;
+  -barlevel-overdrive-color: #A1263C;
+  -barlevel-overdrive-separator-width: 3px;
+  -barlevel-border-width: 0;
+  -barlevel-border-color: transparent;
+}
+.osd-window .level-bar {
+  background-color: #625B74;
+  border-radius: 4px;
+}
+/* END SMOKY LAVENDER ACCESSIBLE OSD */

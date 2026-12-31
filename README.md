@@ -81,4 +81,6 @@ Each installation backs up replaced files and selected prior dconf values under 
 systemctl --user disable --now lavender-clock-theme.timer lavender-native-apps-sync.service
 ~~~
 
+The volume, mute and brightness OSD has explicit high-contrast icons, labels and level bars in both themes.
+
 The packaged styles, script syntax, file links and archive extraction have been verified on the source PC. A complete fresh-system installation has not been tested. GNOME 51 is recommended.
